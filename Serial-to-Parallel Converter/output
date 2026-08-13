@@ -1,0 +1,28 @@
+# Simulation Output
+
+```text
+Serial In = 1, Parallel Out = 00000001
+Serial In = 0, Parallel Out = 00000010
+Serial In = 1, Parallel Out = 00000101
+Serial In = 1, Parallel Out = 00001011
+Serial In = 0, Parallel Out = 00010110
+Serial In = 0, Parallel Out = 00101100
+Serial In = 1, Parallel Out = 01011001
+Serial In = 0, Parallel Out = 10110010
+```
+
+Final Serial Data:
+
+```text
+10110010
+```
+
+Final Parallel Output:
+
+```text
+10110010
+```
+
+## Result
+
+The **8-bit Serial-to-Parallel Converter successfully converted serial data into parallel data.**

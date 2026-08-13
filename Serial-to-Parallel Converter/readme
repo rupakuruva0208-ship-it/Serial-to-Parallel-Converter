@@ -1,0 +1,115 @@
+# Serial-to-Parallel Converter (SIPO)
+
+## 📌 Overview
+
+A **Serial-to-Parallel Converter** converts data received one bit at a time through a serial input into a parallel output.
+
+This project implements an **8-bit Serial-In Parallel-Out (SIPO) shift register** using Verilog HDL.
+
+On every rising edge of the clock, the incoming serial bit is shifted into the register. After 8 clock cycles, the complete 8-bit data is available at the parallel output.
+
+## 🎯 Objectives
+
+* Understand serial data transmission.
+* Understand shift-register operation.
+* Convert serial data into parallel data.
+* Design and simulate an SIPO register using Verilog.
+* Verify the design using a testbench.
+
+## ⚙️ Features
+
+* 8-bit serial input.
+* 8-bit parallel output.
+* Synchronous operation.
+* Active-high reset.
+* Data shifts on every positive clock edge.
+
+## 🔌 Inputs and Outputs
+
+| Signal         | Direction | Description         |
+| -------------- | --------- | ------------------- |
+| `clk`          | Input     | Clock signal        |
+| `reset`        | Input     | Resets the register |
+| `serial_in`    | Input     | Serial data input   |
+| `parallel_out` | Output    | 8-bit parallel data |
+
+## 🧠 Working Principle
+
+The circuit contains an 8-bit shift register.
+
+For every positive edge of the clock:
+
+```text
+parallel_out <= {parallel_out[6:0], serial_in};
+```
+
+This shifts the existing bits toward the MSB and inserts the new serial bit at bit 0.
+
+For example, if the serial input sequence is:
+
+```text
+1 0 1 1 0 0 1 0
+```
+
+After 8 clock cycles, the parallel output becomes:
+
+```text
+10110010
+```
+
+## 🛠️ Tools Required
+
+You can simulate this project using:
+
+* Icarus Verilog
+* GTKWave
+* Vivado
+* ModelSim
+* EDA Playground
+
+## ▶️ Simulation Using Icarus Verilog
+
+Compile the design and testbench:
+
+```bash
+iverilog -o sipo_sim serial_to_parallel.v serial_to_parallel_tb.v
+```
+
+Run the simulation:
+
+```bash
+vvp sipo_sim
+```
+
+To generate a waveform:
+
+```bash
+gtkwave sipo.vcd
+```
+
+## 📊 Expected Result
+
+The serial input bits are shifted into the register one at a time.
+
+For the input sequence:
+
+```text
+10110010
+```
+
+the final parallel output is:
+
+```text
+10110010
+```
+
+## 📚 Applications
+
+Serial-to-parallel converters are used in:
+
+* Data communication systems
+* Shift registers
+* Digital signal processing
+* Microprocessor interfaces
+* Serial communication
+* FPGA-based digital systems

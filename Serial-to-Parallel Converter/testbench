@@ -1,0 +1,76 @@
+`timescale 1ns/1ps
+
+module serial_to_parallel_tb;
+
+    reg clk;
+    reg reset;
+    reg serial_in;
+    wire [7:0] parallel_out;
+
+    // Instantiate the DUT
+    serial_to_parallel uut (
+        .clk(clk),
+        .reset(reset),
+        .serial_in(serial_in),
+        .parallel_out(parallel_out)
+    );
+
+    // Clock generation
+    always #5 clk = ~clk;
+
+    initial begin
+        // Initialize signals
+        clk = 0;
+        reset = 1;
+        serial_in = 0;
+
+        // Reset
+        #10;
+        reset = 0;
+
+        // Send 10110010 serially
+
+        serial_in = 1;
+        #10;
+        $display("Serial In = %b, Parallel Out = %b",
+                 serial_in, parallel_out);
+
+        serial_in = 0;
+        #10;
+        $display("Serial In = %b, Parallel Out = %b",
+                 serial_in, parallel_out);
+
+        serial_in = 1;
+        #10;
+        $display("Serial In = %b, Parallel Out = %b",
+                 serial_in, parallel_out);
+
+        serial_in = 1;
+        #10;
+        $display("Serial In = %b, Parallel Out = %b",
+                 serial_in, parallel_out);
+
+        serial_in = 0;
+        #10;
+        $display("Serial In = %b, Parallel Out = %b",
+                 serial_in, parallel_out);
+
+        serial_in = 0;
+        #10;
+        $display("Serial In = %b, Parallel Out = %b",
+                 serial_in, parallel_out);
+
+        serial_in = 1;
+        #10;
+        $display("Serial In = %b, Parallel Out = %b",
+                 serial_in, parallel_out);
+
+        serial_in = 0;
+        #10;
+        $display("Serial In = %b, Parallel Out = %b",
+                 serial_in, parallel_out);
+
+        $finish;
+    end
+
+endmodule
